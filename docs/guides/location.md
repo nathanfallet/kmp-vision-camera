@@ -12,9 +12,9 @@ or video metadata. The `location` module gives you the device's `Location` and p
 
 ```kotlin
 dependencies {
-    implementation("me.nathanfallet.visioncamera:location:1.0.0")
+    implementation("me.nathanfallet.visioncamera:location:1.0.1")
     // For the Compose helpers (rememberLocation, rememberLocationManager):
-    implementation("me.nathanfallet.visioncamera:location-compose:1.0.0")
+    implementation("me.nathanfallet.visioncamera:location-compose:1.0.1")
 }
 ```
 
@@ -23,8 +23,9 @@ dependencies {
 On Android, declare the location permissions in your `AndroidManifest.xml`. The library does not add them for you:
 
 ```xml
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 ```
 
 Locations come from the fused location provider of Google Play Services. The module initializes itself: there is no

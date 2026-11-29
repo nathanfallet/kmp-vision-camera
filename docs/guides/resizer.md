@@ -29,9 +29,9 @@ it on the GPU, like VisionCamera's `react-native-vision-camera-resizer`.
 
 ```kotlin
 dependencies {
-    implementation("me.nathanfallet.visioncamera:resizer:1.0.0")
+    implementation("me.nathanfallet.visioncamera:resizer:1.0.1")
     // For the Compose helper (rememberResizer):
-    implementation("me.nathanfallet.visioncamera:resizer-compose:1.0.0")
+    implementation("me.nathanfallet.visioncamera:resizer-compose:1.0.1")
 }
 ```
 
@@ -240,7 +240,8 @@ When the aspect ratio of the `Frame` does not match the output, `scaleMode` deci
 ## Orientation and mirroring
 
 The resizer automatically counter-rotates, and counter-mirrors if needed, the `Frame`, so the output is upright and not
-mirrored. Keep `enablePhysicalBufferRotation` at `false` (its default) in your `FrameOutputOptions`, so the camera does not
+mirrored. Keep `enablePhysicalBufferRotation` at `false` (its default) in your `FrameOutputOptions`, so the camera does
+not
 rotate the buffers too. The GPU is typically much faster.
 
 ## Multiple resizers

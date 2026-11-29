@@ -25,9 +25,9 @@ Your drawing runs on the GPU, and the result is shown by Compose.
 
 ```kotlin
 dependencies {
-    implementation("me.nathanfallet.visioncamera:skia:1.0.0")
+    implementation("me.nathanfallet.visioncamera:skia:1.0.1")
     // For the Compose view (SkiaCamera):
-    implementation("me.nathanfallet.visioncamera:skia-compose:1.0.0")
+    implementation("me.nathanfallet.visioncamera:skia-compose:1.0.1")
 }
 ```
 
@@ -111,14 +111,14 @@ It takes the same session parameters as `Camera`: `device`, `isActive`, `constra
 `torchMode`, `controllerConfiguration`, `sessionConfiguration`, and the callbacks (`onStarted`, `onError`,
 `onUIRotationChanged`...). It also has a few Skia-specific parameters:
 
-| Parameter | Description |
-| --- | --- |
-| `pixelFormat` | The pixel format of the frame output. Defaults to `YUV` on iOS and `NATIVE` on Android. |
-| `targetResolution` | The target size of the frames. It is negotiated with the constraints and outputs. |
-| `enablePreviewSizedOutputBuffers` | Downscales frames to the screen size. Faster with high-resolution sessions. |
-| `enablePhysicalBufferRotation` | Rotates the buffers in the camera pipeline. Off by default: Skia does it on the GPU. |
-| `warnIfRenderSkipped` | Warns if `onFrame` does not call `render`. |
-| `ref` | A `SkiaCameraRef`, see below. |
+| Parameter                         | Description                                                                             |
+|-----------------------------------|-----------------------------------------------------------------------------------------|
+| `pixelFormat`                     | The pixel format of the frame output. Defaults to `YUV` on iOS and `NATIVE` on Android. |
+| `targetResolution`                | The target size of the frames. It is negotiated with the constraints and outputs.       |
+| `enablePreviewSizedOutputBuffers` | Downscales frames to the screen size. Faster with high-resolution sessions.             |
+| `enablePhysicalBufferRotation`    | Rotates the buffers in the camera pipeline. Off by default: Skia does it on the GPU.    |
+| `warnIfRenderSkipped`             | Warns if `onFrame` does not call `render`.                                              |
+| `ref`                             | A `SkiaCameraRef`, see below.                                                           |
 
 Front cameras are mirrored. The Skia frame output always follows the interface orientation.
 
@@ -181,7 +181,8 @@ SkiaCamera(
 > Skia ignores the shader of a `Paint` passed to `drawImage`. To apply a shader that samples the frame, draw a rect
 > that covers the `frameTexture` with the shader paint, as above.
 
-The sample app has a [Skia screen](https://github.com/nathanfallet/kmp-vision-camera/blob/main/sample/src/commonMain/kotlin/me/nathanfallet/visioncamera/sample/SkiaScreen.kt)
+The sample app has
+a [Skia screen](https://github.com/nathanfallet/kmp-vision-camera/blob/main/sample/src/commonMain/kotlin/me/nathanfallet/visioncamera/sample/SkiaScreen.kt)
 with grayscale, invert and pixelate shaders.
 
 ## Drawing overlays

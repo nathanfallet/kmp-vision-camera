@@ -7,7 +7,8 @@
 [![codecov](https://codecov.io/github/nathanfallet/kmp-vision-camera/branch/main/graph/badge.svg)](https://codecov.io/github/nathanfallet/kmp-vision-camera)
 [![CodeFactor](https://www.codefactor.io/repository/github/nathanfallet/kmp-vision-camera/badge)](https://www.codefactor.io/repository/github/nathanfallet/kmp-vision-camera)
 
-> This project is a Kotlin Multiplatform port of [React Native VisionCamera](https://github.com/mrousavy/react-native-vision-camera)
+> This project is a Kotlin Multiplatform port
+> of [React Native VisionCamera](https://github.com/mrousavy/react-native-vision-camera)
 > (V5) by [Marc Rousavy](https://github.com/mrousavy) / [Margelo](https://margelo.com). It keeps the same concepts and
 > the same API, with Kotlin coroutines instead of Promises and Compose instead of React: if you know VisionCamera, you
 > already know KMP Vision Camera. It is not affiliated with, nor endorsed by, Margelo or the VisionCamera authors.
@@ -37,8 +38,8 @@ Kotlin API, from a simple preview to advanced session configuration, photo, vide
   Android, CoreLocation on iOS) and location tags in photos and videos.
 * **Frame resizer** – the `resizer` module resizes and converts frames to RGB tensors for ML models on the GPU, with
   Metal on iOS and Vulkan on Android.
-* **Skia** – the `skia` and `skia-compose` modules port VisionCamera's `<SkiaCamera />`: render frames with Skia
-  (Skiko) on the GPU, with SkSL shaders and custom drawing. Frames reach Skia without a CPU copy.
+* **Skia** – the `skia` and `skia-compose` modules port VisionCamera's `<SkiaCamera />`: render frames with Skia (Skiko)
+  on the GPU, with SkSL shaders and custom drawing. Frames reach Skia without a CPU copy.
 * **Coroutines first** – every asynchronous operation is a `suspend` function.
 * **Compose optional** – the engine has no Compose dependency and works with Android Views, UIKit or SwiftUI; the
   `compose` module adds `Camera`, `NativePreviewView` and `remember*` helpers.
@@ -59,24 +60,25 @@ Early development. What works today:
 - [x] Depth output, object output (iOS) and output synchronizer (iOS)
 - [x] Automatic output orientation (device or interface), subject area changes
 - [x] Barcode scanner (`barcode`, `barcode-compose`): frames, images, camera output and `CodeScanner`
-- [x] Location (`location`, `location-compose`): `LocationManager`, `rememberLocation`, location tags in photos and videos
+- [x] Location (`location`, `location-compose`): `LocationManager`, `rememberLocation`, location tags in photos and
+  videos
 - [x] Resizer (`resizer`, `resizer-compose`): GPU resize and RGB conversion of frames for ML models (Metal, Vulkan)
 - [x] Skia (`skia`, `skia-compose`): `SkiaCamera` and Skia frame processors with Skiko (SkSL shaders, custom drawing)
 
 ## Modules
 
-| Module | Description |
-|---|---|
-| `core` | The camera engine: devices, sessions, controller, preview, photo, video, frame, depth and object outputs |
-| `compose` | Compose Multiplatform integration: `Camera`, `NativePreviewView`, `NativeFrameRendererView`, `remember*` |
-| `barcode` | Barcode scanning on frames, images or as a camera output |
-| `barcode-compose` | Compose integration of `barcode`: `CodeScanner`, `rememberBarcodeScanner`, `rememberBarcodeScannerOutput` |
-| `location` | Device location (`LocationManager`) to embed in photos and videos |
-| `location-compose` | Compose integration of `location`: `rememberLocation`, `rememberLocationManager` |
-| `resizer` | GPU frame resizer and RGB converter for ML models, with Metal and Vulkan |
-| `resizer-compose` | Compose integration of `resizer`: `rememberResizer` |
-| `skia` | Renders frames as Skia (Skiko) GPU textures: `renderToTexture` |
-| `skia-compose` | Compose integration of `skia`: `SkiaCamera`, `rememberSkiaCameraRef` |
+| Module             | Description                                                                                               |
+|--------------------|-----------------------------------------------------------------------------------------------------------|
+| `core`             | The camera engine: devices, sessions, controller, preview, photo, video, frame, depth and object outputs  |
+| `compose`          | Compose Multiplatform integration: `Camera`, `NativePreviewView`, `NativeFrameRendererView`, `remember*`  |
+| `barcode`          | Barcode scanning on frames, images or as a camera output                                                  |
+| `barcode-compose`  | Compose integration of `barcode`: `CodeScanner`, `rememberBarcodeScanner`, `rememberBarcodeScannerOutput` |
+| `location`         | Device location (`LocationManager`) to embed in photos and videos                                         |
+| `location-compose` | Compose integration of `location`: `rememberLocation`, `rememberLocationManager`                          |
+| `resizer`          | GPU frame resizer and RGB converter for ML models, with Metal and Vulkan                                  |
+| `resizer-compose`  | Compose integration of `resizer`: `rememberResizer`                                                       |
+| `skia`             | Renders frames as Skia (Skiko) GPU textures: `renderToTexture`                                            |
+| `skia-compose`     | Compose integration of `skia`: `SkiaCamera`, `rememberSkiaCameraRef`                                      |
 
 ## Installation
 
@@ -84,22 +86,22 @@ Add the dependencies to your `build.gradle.kts`, in the `commonMain` source set:
 
 ```kotlin
 dependencies {
-    implementation("me.nathanfallet.visioncamera:core:1.0.0")
+    implementation("me.nathanfallet.visioncamera:core:1.0.1")
     // Optional, for Compose Multiplatform:
-    implementation("me.nathanfallet.visioncamera:compose:1.0.0")
+    implementation("me.nathanfallet.visioncamera:compose:1.0.1")
     // Optional, for barcode scanning:
-    implementation("me.nathanfallet.visioncamera:barcode:1.0.0")
+    implementation("me.nathanfallet.visioncamera:barcode:1.0.1")
     // Optional, for barcode scanning with Compose Multiplatform:
-    implementation("me.nathanfallet.visioncamera:barcode-compose:1.0.0")
+    implementation("me.nathanfallet.visioncamera:barcode-compose:1.0.1")
     // Optional, for location tags in photos and videos (and its Compose helpers):
-    implementation("me.nathanfallet.visioncamera:location:1.0.0")
-    implementation("me.nathanfallet.visioncamera:location-compose:1.0.0")
+    implementation("me.nathanfallet.visioncamera:location:1.0.1")
+    implementation("me.nathanfallet.visioncamera:location-compose:1.0.1")
     // Optional, for resizing frames on the GPU (and its Compose helper):
-    implementation("me.nathanfallet.visioncamera:resizer:1.0.0")
-    implementation("me.nathanfallet.visioncamera:resizer-compose:1.0.0")
+    implementation("me.nathanfallet.visioncamera:resizer:1.0.1")
+    implementation("me.nathanfallet.visioncamera:resizer-compose:1.0.1")
     // Optional, for rendering frames with Skia (and the SkiaCamera Compose view):
-    implementation("me.nathanfallet.visioncamera:skia:1.0.0")
-    implementation("me.nathanfallet.visioncamera:skia-compose:1.0.0")
+    implementation("me.nathanfallet.visioncamera:skia:1.0.1")
+    implementation("me.nathanfallet.visioncamera:skia-compose:1.0.1")
 }
 ```
 
